@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário de Cadastro</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #9a7ebf, #b984ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; 
+            margin: 0;
+        }
+
+        .card {
+            border: 2px solid #000000;
+            padding: 20px;
+            width: 340px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgb(188, 2, 255);
+        }
+
+        .card h2 {
+            text-align: center;
+            margin-top: 0px;
+            color: #ffae00;
+            font-size: 24px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #3e1f50;
+        }
+
+        input {
+            width: 100%; 
+            padding: 8px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 1px solid #e2b6ff;
+            border-radius: 8px;
+            background-color: #fff;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #b769ff;
+            box-shadow: 0 0 6px #a72998;
+        }
+
+        .actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+        }
+
+        .actions input, .actions button {
+            padding: 10px 14px;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .actions input {
+            background-color: #38f794;
+            color: white;
+        }
+
+        .actions input:hover {
+            background-color: #09551e;
+        }
+
+        .actions button {
+            background-color: #ddafa0;
+            color: white;
+        }
+
+        .actions button:hover {
+            background-color: #d35555;
+        }
+    </style>
+    <script>
+        function validarFormulario() {
+            let nome = document.getElementById("nome").value;
+            let email = document.getElementById("email").value;
+            let senha = document.getElementById("senha").value;
+            let telefone = document.getElementById("telefone").value;
+            let idade = document.getElementById("idade").value;
+
+            if (nome === "" || email === "" || senha === "" || telefone === "" || idade === "") {
+                alert("Por favor, preencha todos os campos obrigatórios!");
+                return false;
+            }
+            return true;
+        }
+
+        function limparFormulario() {
+            document.getElementById("formCadastro").reset();
+        }
+
+        function enviarFormulario() {
+            if (validarFormulario()) {
+                alert("Formulário enviado (simulação).");
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="card">
+        <h2>Cadastro</h2>
+        <form id="formCadastro" onsubmit="return validarFormulario()">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome">
+
+            <label for="email">E-mail</label>
+            <input type="text" id="email" name="email">
+
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha">
+
+            <label for="telefone">Telefone</label>
+            <input type="text" id="telefone" name="telefone">
+
+            <label for="idade">Idade</label>
+            <input type="number" id="idade" name="idade">
+
+            <div class="actions">
+                <input type="button" value="Cadastrar" onclick="enviarFormulario()">
+                <button type="button" onclick="limparFormulario()">Limpar</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
